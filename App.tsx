@@ -9,9 +9,10 @@ import MiniChristo from './components/MiniChristo';
 import Toolbox from './components/Toolbox';
 import Pipeline from './components/Pipeline';
 import Shell from './components/Shell';
+import Incidents from './components/Incidents';
 import CommandPalette from './components/CommandPalette';
 import { Search } from 'lucide-react';
-import { RESUME_DATA } from './constants';
+import { ANALYTICS, RESUME_DATA } from './constants';
 
 const NAV = [
   { name: 'About', id: 'about' },
@@ -25,6 +26,16 @@ const App: React.FC = () => {
   const [active, setActive] = useState('home');
   const [progress, setProgress] = useState(0);
   const [palette, setPalette] = useState(false);
+
+  // Cookie-free visitor stats, only when a GoatCounter code is configured
+  useEffect(() => {
+    if (!ANALYTICS.goatcounter || location.hostname === 'localhost') return;
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://gc.zgo.at/count.js';
+    s.dataset.goatcounter = `https://${ANALYTICS.goatcounter}.goatcounter.com/count`;
+    document.body.appendChild(s);
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -80,6 +91,7 @@ const App: React.FC = () => {
         <Pipeline />
         <Shell />
         <Experience />
+        <Incidents />
         <Projects />
         <Contact />
       </main>

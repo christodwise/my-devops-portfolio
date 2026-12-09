@@ -9,7 +9,7 @@ const open = (url: string) => window.open(url, '_blank', 'noopener');
 
 const SECTIONS: [string, string][] = [
   ['home', 'Home'], ['about', 'About'], ['services', 'What I do'], ['toolbox', 'Toolbox: all skills'],
-  ['pipeline', 'How I ship'], ['terminal', 'Terminal: try commands'], ['experience', 'Experience'], ['projects', 'Projects'], ['contact', 'Contact'],
+  ['pipeline', 'How I ship'], ['terminal', 'Terminal: try commands'], ['experience', 'Experience'], ['incidents', 'Incident reports (postmortems)'], ['projects', 'Projects'], ['contact', 'Contact'],
 ];
 
 // ⌘K / Ctrl+K quick jump to any section, repo or action
