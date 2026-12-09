@@ -10,7 +10,7 @@ const Incidents: React.FC = () => {
       <div className="section-head">
         <p className="tag-stamp">postmortems</p>
         <h2 className="section-title">Incident reports</h2>
-        <p className="section-sub">Real production problems I fixed, written up the way an SRE team would: impact, detection, root cause, fix, lessons.</p>
+        <p className="section-sub">I'm on call and write postmortems for the incidents I handle. Here are a few, in the same format: impact, detection, root cause, fix, lessons.</p>
       </div>
 
       <div className="inc-list">

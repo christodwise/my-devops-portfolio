@@ -83,7 +83,7 @@ const COMMANDS: Record<string, { help: string; run: (args: string[], ctx: Ctx) =
     L(`guest@${slug(RESUME_DATA.name)}`, 'head'),
     L('──────────────────────────'),
     L(`OS        ${RESUME_DATA.title} v3.0 (latest)`),
-    L('SRE       incident response · PITR · runbooks · alerting'),
+    L('SRE       on-call · incident response · postmortems · PITR · runbooks'),
     L('Uptime    7+ years in tech, 3+ in DevOps'),
     L('Clouds    Azure AKS · AWS EKS · Alibaba Cloud'),
     L('GitOps    GitLab CI · Jenkins · Helm · ArgoCD'),
