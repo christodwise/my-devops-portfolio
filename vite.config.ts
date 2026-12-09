@@ -15,6 +15,8 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: (id) => {
+          // tiny shared helpers must live with React, or the page would import the 3D chunk just to get them
+          if (id.includes('commonjsHelpers') || id.includes('preload-helper')) return 'react';
           if (!id.includes('node_modules')) return;
           if (/[\\/]three[\\/]/.test(id)) return 'three';
           if (id.includes('@react-three') || id.includes('three-stdlib') || id.includes('troika') || id.includes('maath')) return 'r3f';
