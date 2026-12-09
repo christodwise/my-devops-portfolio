@@ -7,7 +7,7 @@ A scroll-driven 3D portfolio showcasing DevOps skills, projects, and experience.
 - 🧑‍💻 3D DevOps room: my character, animated as a cut-out puppet (breathing, head tilt toward your cursor, typing, blinking) (orange jacket, jeans, laptop in hand) in front of a desk with a live terminal, a wall dashboard and a blinking server rack
 - 🔷 Hologram "about" scene that scans my character from hologram to full colour as you scroll (000 → 100), with HUD panels for bio, skills, impact and certs
 - 🛠️ What I do: six service cards plus count-up numbers
-- 🧰 Toolbox: a skills explorer with 71 tools in 10 areas (Site reliability and AI for ops first), filterable by area, by depth (in production / shipped with / working knowledge) and by search
+- 🧰 Toolbox: a skills explorer with 87 tools in 10 areas (Site reliability and AI for ops first), filterable by area, by depth (in production / shipped with / working knowledge) and by search
 - 🚦 "How I ship": an animated release pipeline (commit → build → Nexus → tag → Helm/ArgoCD → SigNoz) with a live log that runs when you scroll to it
 - 🧠 AI for operations: highlighted service card and Toolbox area (MCP servers, LLM root-cause diagnosis, redaction and cost guardrails)
 - 🚨 Incident reports: postmortem-style write-ups (impact, detection, root cause, fix, lessons), also readable in the terminal with `incidents` and `cat incidents/<name>.md`
