@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { EXPERIENCE, OPEN_SOURCE, PROJECTS, RESUME_DATA, SERVICES, TOOLBOX } from '../constants';
+import { EXPERIENCE, INCIDENTS, OPEN_SOURCE, PROJECTS, RESUME_DATA, SERVICES, TOOLBOX } from '../constants';
 import { reply } from '../brain';
 import { burstConfetti } from '../hooks/confetti';
 import { prefersReducedMotion } from '../hooks/useInView';
@@ -19,7 +19,8 @@ const FILES: Record<string, () => Line[]> = {
   'ai.md': () => [L('# AI for operations', 'head'), ...SERVICES.filter((s) => s.icon === 'ai').map((s) => L(s.text)), L(''), L('try: diagnose payments-api', 'accent')],
 };
 const DIRS: Record<string, string[]> = {
-  '~': ['about.md', 'ai.md', 'contact.txt', 'resume.pdf', 'skills/', 'projects/'],
+  '~': ['about.md', 'ai.md', 'contact.txt', 'resume.pdf', 'skills/', 'projects/', 'incidents/'],
+  incidents: INCIDENTS.map((x) => `${x.id}.md`),
   skills: TOOLBOX.map((g) => `${g.id}.yaml`),
   projects: [...OPEN_SOURCE.map((p) => slug(p.name)), ...PROJECTS.map((p) => slug(p.title))],
 };
@@ -59,11 +60,21 @@ const diagnose = (pod: string): Out => {
   };
 };
 
+const incidentLines = (id: string): Line[] => {
+  const x = INCIDENTS.find((i) => i.id === id)!;
+  return [
+    L(`# ${x.title}`, 'head'), L(x.summary, 'dim'), L(''),
+    L('IMPACT', 'warn'), L(x.impact), L('DETECTION', 'accent'), L(x.detection), L('ROOT CAUSE', 'err'), L(x.rootCause),
+    L('FIX', 'ok'), ...x.fix.map((f, i) => L(`  ${i + 1}. ${f}`)), L('LESSONS', 'head'), ...x.lessons.map((l) => L(`  • ${l}`)),
+  ];
+};
+
 const COMMANDS: Record<string, { help: string; run: (args: string[], ctx: Ctx) => Out }> = {
   help: { help: 'list commands', run: () => [
     L('profile    whoami · neofetch · cat about.md · git log · skills [area] · projects · open <name>', 'out'),
     L('infra      kubectl get pods|nodes · kubectl logs christo · helm list · terraform plan · docker ps', 'out'),
     L('ai         diagnose <pod> · ask <question> · cat ai.md', 'accent'),
+    L('sre        incidents · cat incidents/<name>.md · skills sre', 'out'),
     L('shell      ls · cd · pwd · history · clear · date · echo · sudo hire christo', 'out'),
     L('tips       Tab completes · ↑↓ history · Ctrl+L clears · Ctrl+C cancels', 'dim'),
   ] },
@@ -101,6 +112,8 @@ const COMMANDS: Record<string, { help: string; run: (args: string[], ctx: Ctx) =
     const yaml = f.replace(/^skills\//, '').replace(/\.yaml$/, '');
     if ((ctx.cwd === 'skills' || f.startsWith('skills/')) && TOOLBOX.some((g) => g.id === yaml)) return COMMANDS.skills.run([yaml], ctx);
     if (ctx.cwd === 'projects' || f.startsWith('projects/')) return COMMANDS.open.run([f.replace(/^projects\//, '')], ctx);
+    const inc = INCIDENTS.find((x) => `${x.id}.md` === f.replace(/^incidents\//, ''));
+    if (inc && (ctx.cwd === 'incidents' || f.startsWith('incidents/'))) return incidentLines(inc.id);
     return FILES[f] ? FILES[f]() : [L(`cat: ${f}: No such file or directory`, 'err')];
   } },
   skills: { help: 'skills by area', run: (a) => {
@@ -143,6 +156,7 @@ const COMMANDS: Record<string, { help: string; run: (args: string[], ctx: Ctx) =
   terraform: { help: 'plan', run: (a) => (a[0] === 'plan' ? { delay: 220, stream: [L('Refreshing state… (3 clouds)', 'dim'), L('  + resource "team_member" "christo" {', 'ok'), L('      role     = "DevOps Engineer"'), L('      clouds   = ["azure", "aws", "alibaba"]'), L('      oncall   = true'), L('    }', 'ok'), L('Plan: 1 to add, 0 to change, 0 to destroy.', 'head'), L('run: sudo hire christo to apply', 'dim')] } : [L('try: terraform plan', 'dim')]) },
   docker: { help: 'containers', run: () => [L(`${pad('CONTAINER', 14)}${pad('IMAGE', 26)}STATUS`, 'dim'), L(`${pad('a1b2c3', 14)}${pad('kubepulse:latest', 26)}Up 15 MiB`), L(`${pad('d4e5f6', 14)}${pad('pg-shift:latest', 26)}Up`), L(`${pad('0f9e8d', 14)}${pad('mongo-migrate:latest', 26)}Up`)] },
   diagnose: { help: 'AI root-cause demo', run: (a) => diagnose(a[0]) },
+  incidents: { help: 'postmortems', run: () => [...INCIDENTS.map((x, i) => L(`INC-${String(i + 1).padStart(3, '0')}  ${pad(x.id, 20)}${x.title}`)), L('read one: cat incidents/wal-backlog.md', 'dim')] },
   ask: { help: 'ask anything', run: (a) => (a.length ? reply(a.join(' ')).split('\n').map((t) => L(t)) : [L('usage: ask <question>   e.g. ask are you open to work?', 'dim')]) },
   history: { help: 'past commands', run: (_a, ctx) => ctx.history.map((h, i) => L(`${String(i + 1).padStart(4)}  ${h}`)) },
   date: { help: 'date', run: () => [L(new Date().toString())] },
@@ -166,8 +180,8 @@ const lev = (a: string, b: string) => {
 };
 
 const ARGS: Record<string, string[]> = {
-  cat: ['about.md', 'ai.md', 'contact.txt', 'resume.pdf'],
-  cd: ['skills', 'projects', '~'],
+  cat: ['about.md', 'ai.md', 'contact.txt', 'resume.pdf', ...INCIDENTS.map((x) => `incidents/${x.id}.md`)],
+  cd: ['skills', 'projects', 'incidents', '~'],
   ls: ['skills', 'projects'],
   skills: TOOLBOX.map((g) => g.id),
   open: DIRS.projects,

@@ -65,3 +65,16 @@ export interface PipelineStage {
   tool: string;
   log: string[];
 }
+
+/** A short postmortem-style write-up */
+export interface Incident {
+  id: string;
+  title: string;
+  summary: string;
+  tags: string[];
+  impact: string;
+  detection: string;
+  rootCause: string;
+  fix: string[];
+  lessons: string[];
+}

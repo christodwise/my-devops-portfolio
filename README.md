@@ -10,6 +10,7 @@ A scroll-driven 3D portfolio showcasing DevOps skills, projects, and experience.
 - 🧰 Toolbox: a skills explorer with 71 tools in 10 areas (Site reliability and AI for ops first), filterable by area, by depth (in production / shipped with / working knowledge) and by search
 - 🚦 "How I ship": an animated release pipeline (commit → build → Nexus → tag → Helm/ArgoCD → SigNoz) with a live log that runs when you scroll to it
 - 🧠 AI for operations: highlighted service card and Toolbox area (MCP servers, LLM root-cause diagnosis, redaction and cost guardrails)
+- 🚨 Incident reports: postmortem-style write-ups (impact, detection, root cause, fix, lessons), also readable in the terminal with `incidents` and `cat incidents/<name>.md`
 - 💻 Interactive terminal: `neofetch`, `skills ai`, `git log`, `kubectl get pods`, `terraform plan`, `diagnose <pod>` (a demo of KubePulse's AI diagnosis), `ask <question>`, `sudo hire christo`, with tab completion, history and did-you-mean
 - ⌘ Command palette: press ⌘K / Ctrl K to jump to any section, open a repo, download the resume or send an email
 - 📜 Career told as a release changelog
@@ -57,9 +58,10 @@ A scroll-driven 3D portfolio showcasing DevOps skills, projects, and experience.
    ```
 
 5. **Deploy to GitHub Pages**
-   ```bash
-   npm run deploy
-   ```
+
+   Automatic: every push to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which type-checks, builds and publishes `dist/` to the `gh-pages` branch. Pull requests get the checks only.
+
+   Manual fallback: `npm run deploy`
 
 6. **Preview production build**
    ```bash
@@ -106,3 +108,18 @@ MIT License - feel free to use this project for your own portfolio.
 ## Contact
 
 For any inquiries, please reach out through the contact form on the portfolio website.
+
+## Visitor stats (optional)
+
+Cookie-free stats with [GoatCounter](https://www.goatcounter.com): sign up, pick a code (e.g. `christojimmy`), then set it in `constants.tsx`:
+
+```ts
+export const ANALYTICS = { goatcounter: 'christojimmy' };
+```
+
+## Custom domain (optional)
+
+1. Buy a domain and add a `CNAME` DNS record pointing to `christodwise.github.io`.
+2. Add a file `public/CNAME` containing just the domain, e.g. `christojimmy.dev`.
+3. In `vite.config.ts` change `base: '/my-devops-portfolio/'` to `base: '/'`, and update the `og:image` URL in `index.html`.
+4. Push to `main`, then tick **Enforce HTTPS** in Settings → Pages once the certificate is ready.

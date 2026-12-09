@@ -1206,3 +1206,30 @@ kbd { font-family: var(--mono); font-size: 0.72rem; padding: 0.05rem 0.35rem; bo
 @media (prefers-reduced-motion: reduce) {
   .repo-featured .repo-thumb.is-framed img { transition: none; }
 }
+
+/* ---------- incident reports ---------- */
+.inc-list { display: grid; gap: 1rem; }
+.inc { background: var(--white); border-radius: 22px; box-shadow: var(--soft-shadow); overflow: hidden; }
+.inc-head {
+  width: 100%; display: grid; grid-template-columns: auto 1fr auto auto; gap: 1.1rem; align-items: center;
+  padding: 1.2rem 1.4rem; border: 0; background: none; text-align: left; cursor: pointer;
+}
+.inc-num { font-family: var(--mono); font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.55rem; border-radius: 8px; background: rgba(255,107,26,0.12); color: var(--accent); }
+.inc-title { display: flex; flex-direction: column; gap: 0.2rem; }
+.inc-title strong { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; }
+.inc-title span { color: var(--muted); font-size: 0.95rem; }
+.inc-tags { margin: 0; justify-content: flex-end; }
+.inc-chev { color: var(--muted); transition: transform 0.25s; }
+.inc.is-open .inc-chev { transform: rotate(180deg); color: var(--accent); }
+.inc-body { padding: 0 1.4rem 1.5rem; border-top: 1px solid var(--line); animation: tb-in 0.25s ease both; }
+.inc-body dl { margin: 1.2rem 0 0; display: grid; gap: 0.9rem; }
+.inc-body dt { display: flex; align-items: center; gap: 0.35rem; font-family: var(--mono); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: var(--accent); }
+.inc-body dd { margin: 0.2rem 0 0; }
+.inc-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.2rem; }
+.inc-cols h4 { margin: 0 0 0.4rem; font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; color: var(--navy); }
+.inc-cols ol, .inc-cols ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; font-size: 0.96rem; }
+@media (max-width: 860px) {
+  .inc-head { grid-template-columns: auto 1fr auto; }
+  .inc-tags { display: none; }
+  .inc-cols { grid-template-columns: 1fr; }
+}

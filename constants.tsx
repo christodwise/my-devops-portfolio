@@ -1,4 +1,4 @@
-import { Experience, OpenSourceProject, PipelineStage, Project, Service, SkillCategory, ToolboxGroup } from './types';
+import { Experience, Incident, OpenSourceProject, PipelineStage, Project, Service, SkillCategory, ToolboxGroup } from './types';
 
 // Everything below comes from public/Christo-Jimmy-DevOps-Resume.pdf
 export const RESUME_DATA = {
@@ -332,3 +332,67 @@ export const PIPELINE: PipelineStage[] = [
   { id: 'deploy', label: 'Deploy', tool: 'Helm · ArgoCD', log: ['argocd app sync patient-api-uat', 'rollout 3/3 pods ready'] },
   { id: 'observe', label: 'Observe', tool: 'SigNoz · Grafana', log: ['p95 latency 182ms, error rate 0.0%', 'alerts quiet, release healthy ✓'] },
 ];
+
+// Incident write-ups, postmortem style. Client names and internal hostnames left out on purpose.
+export const INCIDENTS: Incident[] = [
+  {
+    id: 'wal-backlog',
+    title: 'The 96 GB WAL build-up',
+    summary: 'A forgotten replication slot quietly stopped PostgreSQL from recycling its write-ahead log until the disk was nearly full.',
+    tags: ['PostgreSQL', 'Replication', 'Disk'],
+    impact: 'Primary database disk filling up fast, with streaming replication to the standby already broken. Left alone, the primary stops accepting writes when the disk is full.',
+    detection: 'Disk usage on the primary kept climbing while data size stayed flat. The growth was all in pg_wal: 96 GB of WAL segments that should have been recycled.',
+    rootCause: 'An orphaned replication slot. Its standby was gone, but the slot still pinned the oldest WAL position it needed, so PostgreSQL kept every segment from that point on.',
+    fix: [
+      'Confirmed the slot was inactive and its restart_lsn was far behind in pg_replication_slots',
+      'Dropped the orphaned slot so PostgreSQL could recycle the retained WAL',
+      'Rebuilt streaming replication to the standby from a fresh base backup',
+      'Checked replication lag and disk usage until both were back to normal',
+    ],
+    lessons: [
+      'An inactive replication slot is a disk-full incident waiting to happen; alert on slot status and retained WAL size, not only on disk %',
+      'Write the restore and re-sync steps down as a runbook while they are fresh',
+    ],
+  },
+  {
+    id: 'stateful-restarts',
+    title: 'Stateful pods that would not come back',
+    summary: 'Kafka, Redis, MongoDB and Loki stuck after restarts: a Kafka cluster ID conflict and volumes pinned to the wrong availability zone.',
+    tags: ['Kubernetes', 'Kafka', 'Storage'],
+    impact: 'Core stateful services down or crash-looping after node and pod restarts, taking the applications that depend on them with them.',
+    detection: 'Pods stuck in Pending or CrashLoopBackOff. Kafka logs reported an inconsistent cluster ID; other pods could not be scheduled because their volume could not attach.',
+    rootCause: 'Two separate problems. Kafka found data on its volume stamped with a different cluster ID than its configuration. And persistent volumes lived in one zone while the pods were being scheduled onto nodes in another, so the disks could never attach.',
+    fix: [
+      'Lined Kafka’s configured cluster ID up with the data on disk (or reset it where the data was disposable) so the brokers could start',
+      'Matched pod scheduling to the zone of each volume so the disks could attach again',
+      'Replaced deprecated images that broke on restart',
+      'Brought services back one by one and verified each before moving on',
+    ],
+    lessons: [
+      'Stateful workloads need zone-aware storage and scheduling from day one',
+      'This is part of why I wrote the case for moving PostgreSQL off Kubernetes',
+    ],
+  },
+  {
+    id: 'backup-gaps',
+    title: 'Backups that were not there, and backups that never left',
+    summary: 'An audit found 18 of 27 servers without backup policies. On another estate, database dumps had piled up to 650 GB with no retention at all.',
+    tags: ['Backups', 'Audit', 'S3'],
+    impact: 'Two sides of the same problem: production servers that could not be restored, and storage paying to keep months of dumps nobody would ever restore.',
+    detection: 'An ISMS / TPRM audit of a client production estate, and a storage review of a backup bucket.',
+    rootCause: 'Backups had been set up per server over time, with no single policy for what gets backed up, how it is encrypted, or how long it is kept.',
+    fix: [
+      'Documented every server without a backup policy, plus the encryption gaps, as audit evidence',
+      'Wrote restoration runbooks so a restore is a procedure, not an improvisation',
+      'Added per-folder 30-day lifecycle rules for MongoDB and PostgreSQL dumps, plus clean-up of abandoned multipart uploads',
+      'Kept WAL-G backups out of age-based expiry, since only WAL-G knows which WAL a base backup still needs',
+    ],
+    lessons: [
+      'About 540 GB freed within a week',
+      'The follow-up check caught a backup job that had silently stopped: retention without monitoring can delete your last good backup',
+    ],
+  },
+];
+
+// Visitor stats (GoatCounter, no cookies). Put your GoatCounter code here, e.g. 'christojimmy', to turn it on.
+export const ANALYTICS = { goatcounter: '' };
