@@ -1,4 +1,4 @@
-import { Experience, OpenSourceProject, Project, Service, SkillCategory } from './types';
+import { Experience, OpenSourceProject, PipelineStage, Project, Service, SkillCategory, ToolboxGroup } from './types';
 
 // Everything below comes from public/Christo-Jimmy-DevOps-Resume.pdf
 export const RESUME_DATA = {
@@ -216,4 +216,88 @@ export const OPEN_SOURCE: OpenSourceProject[] = [
     tags: ['Python', 'Flask', 'MongoDB'],
     terminal: ['$ mongo-migrate --env prod', 'source → target: connected', 'mongodump ✓  mongorestore ✓', 'migration complete'],
   },
+];
+
+// Full skills explorer. depth: daily = production, every week; shipped = delivered real work with it; familiar = working knowledge
+export const TOOLBOX: ToolboxGroup[] = [
+  { id: 'cloud', label: 'Cloud', icon: 'cloud', skills: [
+    { name: 'Azure AKS', depth: 'daily', note: 'production + UAT clusters for hospital clients' },
+    { name: 'AWS EKS', depth: 'daily', note: 'version upgrades and add-on fixes' },
+    { name: 'Azure networking', depth: 'shipped', note: 'hub-and-spoke VNets, Application Gateway' },
+    { name: 'AWS S3', depth: 'daily', note: 'backups, lifecycle retention' },
+    { name: 'AWS EC2', depth: 'shipped' },
+    { name: 'AWS SES', depth: 'shipped', note: 'email delivery for client apps' },
+    { name: 'Alibaba Cloud', depth: 'shipped', note: 'OSS backups for production' },
+    { name: 'Azure Container Apps', depth: 'familiar' },
+    { name: 'GCP', depth: 'familiar' },
+  ]},
+  { id: 'k8s', label: 'Kubernetes & GitOps', icon: 'k8s', skills: [
+    { name: 'Kubernetes', depth: 'daily' },
+    { name: 'Docker', depth: 'daily' },
+    { name: 'Helm', depth: 'daily' },
+    { name: 'ArgoCD', depth: 'daily', note: 'GitOps deploys' },
+    { name: 'ingress-nginx', depth: 'daily' },
+    { name: 'StatefulSets & PVCs', depth: 'shipped', note: 'Kafka, Redis, MongoDB, Loki' },
+    { name: 'Docker Compose', depth: 'shipped' },
+  ]},
+  { id: 'pipeline', label: 'CI/CD', icon: 'pipeline', skills: [
+    { name: 'GitLab CI', depth: 'daily' },
+    { name: 'Jenkins', depth: 'daily' },
+    { name: 'Nexus', depth: 'daily', note: 'artifact + image registry' },
+    { name: 'Tag-based releases', depth: 'shipped', note: 'immutable QA → UAT promotion' },
+    { name: 'Flutter APK builds', depth: 'shipped', note: '7 apps on a headless build server' },
+    { name: 'GitHub Actions', depth: 'familiar' },
+  ]},
+  { id: 'iac', label: 'Infrastructure as code', icon: 'iac', skills: [
+    { name: 'Terraform', depth: 'daily' },
+    { name: 'Terragrunt', depth: 'daily' },
+    { name: 'Ansible', depth: 'shipped' },
+    { name: 'Naming standards', depth: 'shipped', note: 'region-based, for new cloud regions' },
+  ]},
+  { id: 'observe', label: 'Observability', icon: 'observe', skills: [
+    { name: 'Prometheus', depth: 'daily' },
+    { name: 'Grafana', depth: 'daily' },
+    { name: 'Loki', depth: 'daily' },
+    { name: 'SigNoz', depth: 'daily', note: 'logs, traces, metrics' },
+    { name: 'Log-based alerting', depth: 'shipped' },
+    { name: 'MCP for observability', depth: 'shipped', note: 'AI assistants querying SigNoz' },
+  ]},
+  { id: 'db', label: 'Data & reliability', icon: 'db', skills: [
+    { name: 'PostgreSQL', depth: 'daily', note: 'streaming replication, slots, WAL' },
+    { name: 'WAL-G', depth: 'daily', note: 'point-in-time recovery' },
+    { name: 'MongoDB', depth: 'shipped' },
+    { name: 'Kafka', depth: 'shipped' },
+    { name: 'Redis', depth: 'shipped' },
+    { name: 'HAProxy', depth: 'shipped' },
+    { name: 'Backup & restore runbooks', depth: 'shipped' },
+  ]},
+  { id: 'network', label: 'Network & security', icon: 'network', skills: [
+    { name: 'IPsec / IKEv2 VPN', depth: 'shipped', note: 'site-to-site to Azure FortiGate' },
+    { name: 'OPNsense', depth: 'shipped', note: 'dual WAN, segmented networks' },
+    { name: 'FortiGate', depth: 'shipped' },
+    { name: 'ISMS / TPRM audits', depth: 'shipped' },
+    { name: 'VAPT scoping', depth: 'shipped' },
+    { name: 'HIE integration (Malaffi)', depth: 'shipped' },
+    { name: 'CCNA networking', depth: 'familiar' },
+  ]},
+  { id: 'code', label: 'Code & apps', icon: 'code', skills: [
+    { name: 'Bash', depth: 'daily' },
+    { name: 'Linux', depth: 'daily' },
+    { name: 'Python', depth: 'shipped', note: 'KubePulse, PG Shift, Mongo-Migrate' },
+    { name: 'FastAPI', depth: 'shipped' },
+    { name: 'SQL', depth: 'shipped' },
+    { name: 'Flask / Streamlit', depth: 'shipped' },
+    { name: 'TypeScript', depth: 'familiar', note: 'PG Analyzer' },
+    { name: 'Spring Boot / Angular / PHP', depth: 'familiar', note: 'deploy and support' },
+  ]},
+];
+
+// The "How I ship" pipeline: the real path a change takes at work
+export const PIPELINE: PipelineStage[] = [
+  { id: 'commit', label: 'Commit', tool: 'GitLab', log: ['push to release/2.14 by christo', 'MR approved, pipeline #4821 triggered'] },
+  { id: 'build', label: 'Build', tool: 'GitLab CI · Jenkins', log: ['mvn package -DskipTests=false', 'docker build -t patient-api:2.14.0 .'] },
+  { id: 'publish', label: 'Publish', tool: 'Nexus', log: ['pushed nexus/patient-api:2.14.0', 'artifact checksum recorded'] },
+  { id: 'tag', label: 'Release tag', tool: 'tag-based release', log: ['tagged v2.14.0 (immutable)', 'QA sign-off → promote to UAT'] },
+  { id: 'deploy', label: 'Deploy', tool: 'Helm · ArgoCD', log: ['argocd app sync patient-api-uat', 'rollout 3/3 pods ready'] },
+  { id: 'observe', label: 'Observe', tool: 'SigNoz · Grafana', log: ['p95 latency 182ms, error rate 0.0%', 'alerts quiet, release healthy ✓'] },
 ];

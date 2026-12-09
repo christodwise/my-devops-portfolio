@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Send, X } from 'lucide-react';
-import { EXPERIENCE, OPEN_SOURCE, PROJECTS, RESUME_DATA, SKILLS } from '../constants';
+import { EXPERIENCE, OPEN_SOURCE, PROJECTS, RESUME_DATA, TOOLBOX } from '../constants';
 import { ChatMessage } from '../types';
 
 // Answers come straight from the resume data, so this works on a static host with no API key
@@ -15,7 +15,7 @@ const TOPICS: { keys: string[]; answer: () => string }[] = [
   },
   {
     keys: ['stack', 'skill', 'tech', 'azure', 'aws', 'cloud', 'argo', 'helm', 'know', 'aws', 'kubernetes', 'k8s', 'terraform', 'docker'],
-    answer: () => SKILLS.map((s) => `${s.category}: ${s.skills.join(', ')}`).join('\n'),
+    answer: () => TOOLBOX.map((g) => `${g.label}: ${g.skills.map((s) => s.name).join(', ')}`).join('\n'),
   },
   {
     keys: ['github', 'open source', 'side', 'kubepulse', 'repo', 'tool'],
@@ -49,8 +49,25 @@ const HEAD = `${import.meta.env.BASE_URL}christo-face.png`;
 
 const SUGGESTIONS = ['Are you open to work?', "What's your stack?", 'What is KubePulse?', 'What have you shipped?', 'How do I reach you?'];
 
+const DEPTH_TEXT = { daily: 'I run it in production every week', shipped: "I've shipped real work with it", familiar: 'I have working knowledge of it' };
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** "do you know kafka?" → answer about that one skill */
+const skillReply = (text: string) => {
+  for (const g of TOOLBOX) {
+    for (const s of g.skills) {
+      const words = s.name.toLowerCase().split(/[\s/()&·,+-]+/).filter((w) => w.length > 2 && !['and', 'for'].includes(w));
+      if (words.some((w) => new RegExp(`\\b${esc(w)}\\b`).test(text))) {
+        return `Yes, ${s.name}: ${DEPTH_TEXT[s.depth]}${s.note ? ` (${s.note})` : ''}. It sits under ${g.label} in my Toolbox.`;
+      }
+    }
+  }
+  return null;
+};
+
 const reply = (q: string) => {
   const text = q.toLowerCase();
+  if (!/\b(stack|skills?)\b/.test(text)) { const one = skillReply(text); if (one) return one; }
   const hit = TOPICS.find((t) => t.keys.some((k) => new RegExp(`\\b${k}`).test(text)));
   return hit ? hit.answer() : `I don't know that one yet. Ask the real me at ${RESUME_DATA.email}.`;
 };
