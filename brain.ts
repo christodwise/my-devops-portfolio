@@ -3,7 +3,7 @@ import { EXPERIENCE, OPEN_SOURCE, PROJECTS, RESUME_DATA, TOOLBOX } from './const
 // Answers come straight from the resume data, so this works on a static host with no API key
 const TOPICS: { keys: string[]; answer: () => string }[] = [
   {
-    keys: ['sre', 'site reliability', 'reliability', 'incident', 'outage', 'on-call', 'oncall', 'uptime', 'recovery', 'disaster'],
+    keys: ['sre', 'site reliability', 'reliability', 'incident', 'outage', 'on-call', 'oncall', 'on call', 'pager', 'postmortem', 'post-mortem', 'uptime', 'recovery', 'disaster'],
     answer: () => {
       const sre = TOOLBOX.find((g) => g.id === 'sre')!;
       return "Yes, a lot of my DevOps work is site reliability. My title is DevOps Engineer; the work looks like this:\n" + sre.skills.map((s) => `• ${s.name}${s.note ? `: ${s.note}` : ''}`).join('\n');
@@ -65,7 +65,7 @@ const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const skillReply = (text: string) => {
   for (const g of TOOLBOX) {
     for (const s of g.skills) {
-      const words = s.name.toLowerCase().split(/[\s/()&·,+-]+/).filter((w) => w.length > 2 && !['and', 'for'].includes(w));
+      const words = s.name.toLowerCase().split(/[\s/()&·,+-]+/).filter((w) => w.length > 2 && !['and', 'for', 'call'].includes(w));
       if (words.some((w) => new RegExp(`\\b${esc(w)}\\b`).test(text))) {
         return `Yes, ${s.name}: ${DEPTH_TEXT[s.depth]}${s.note ? ` (${s.note})` : ''}. It sits under ${g.label} in my Toolbox.`;
       }

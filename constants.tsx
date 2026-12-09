@@ -93,7 +93,7 @@ export const SKILLS: SkillCategory[] = [
   { category: "CI/CD", color: "sun", skills: ["GitLab CI", "Jenkins", "Nexus", "tag-based releases"] },
   { category: "IaC", color: "mint", skills: ["Terraform", "Terragrunt", "Ansible"] },
   { category: "Observability", color: "lilac", skills: ["Prometheus", "Grafana", "Loki", "SigNoz"] },
-  { category: "Reliability", color: "blue", skills: ["incident response", "PostgreSQL + WAL-G PITR", "runbooks"] },
+  { category: "Reliability", color: "blue", skills: ["on-call", "incident response", "postmortems"] },
   { category: "Network & security", color: "pink", skills: ["IPsec VPN", "OPNsense", "FortiGate", "VAPT"] },
   { category: "Code", color: "sun", skills: ["Bash", "Python", "FastAPI", "SQL"] },
   { category: "AI for ops", color: "lilac", skills: ["MCP servers", "LLM root-cause diagnosis", "AI agents"] },
@@ -182,8 +182,8 @@ export const SERVICES: Service[] = [
   {
     icon: 'sre',
     title: 'Site reliability',
-    text: 'I restore service when production breaks and then remove the cause: broken PostgreSQL replication, a 96 GB WAL build-up, Kafka cluster ID conflicts, storage zone mismatches. Point-in-time recovery with WAL-G, a runbook for every restore, and alerting tuned to catch problems sooner.',
-    tools: ['Incident response', 'WAL-G PITR', 'Runbooks', 'Alerting', 'PostgreSQL'],
+    text: 'I take on-call, restore service when production breaks, write the postmortem and then remove the cause: broken PostgreSQL replication, a 96 GB WAL build-up, Kafka cluster ID conflicts, storage zone mismatches. Point-in-time recovery with WAL-G, a runbook for every restore, and alerting tuned to catch problems sooner.',
+    tools: ['On-call', 'Incident response', 'Postmortems', 'WAL-G PITR', 'Runbooks', 'Alerting'],
   },
   {
     icon: 'security',
@@ -241,7 +241,9 @@ export const TOOLBOX: ToolboxGroup[] = [
     { name: 'AI coding agents', depth: 'daily', note: 'agent workflows wired to GitLab, SigNoz, Kubernetes via MCP' },
   ]},
   { id: 'sre', label: 'Site reliability', icon: 'sre', skills: [
+    { name: 'On-call', depth: 'daily', note: 'first responder for production alerts' },
     { name: 'Incident response', depth: 'daily', note: 'stateful workloads: Kafka, Redis, MongoDB, Loki, PostgreSQL' },
+    { name: 'Postmortems', depth: 'shipped', note: 'blameless write-ups: impact, root cause, fix, follow-ups' },
     { name: 'Root-cause analysis', depth: 'daily', note: 'from symptom to the change that caused it' },
     { name: 'Disaster recovery', depth: 'shipped', note: 'WAL-G point-in-time recovery on S3, Azure Blob, Alibaba OSS' },
     { name: 'Runbooks', depth: 'shipped', note: 'documented restore and recovery steps' },
