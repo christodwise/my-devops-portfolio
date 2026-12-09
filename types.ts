@@ -41,8 +41,27 @@ export interface OpenSourceProject {
 }
 
 export interface Service {
-  icon: 'pipeline' | 'k8s' | 'iac' | 'observe' | 'db' | 'security';
+  icon: 'pipeline' | 'k8s' | 'iac' | 'observe' | 'db' | 'security' | 'ai' | 'sre';
+  /** Highlighted full-width card */
+  featured?: boolean;
   title: string;
   text: string;
   tools: string[];
+}
+
+/** How deep the experience goes: daily = run it in production every week */
+export type SkillDepth = 'daily' | 'shipped' | 'familiar';
+
+export interface ToolboxGroup {
+  id: string;
+  label: string;
+  icon: Service['icon'] | 'cloud' | 'code' | 'network';
+  skills: { name: string; depth: SkillDepth; note?: string }[];
+}
+
+export interface PipelineStage {
+  id: string;
+  label: string;
+  tool: string;
+  log: string[];
 }

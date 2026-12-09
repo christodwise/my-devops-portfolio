@@ -1,59 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Send, X } from 'lucide-react';
-import { EXPERIENCE, OPEN_SOURCE, PROJECTS, RESUME_DATA, SKILLS } from '../constants';
+import { reply } from '../brain';
 import { ChatMessage } from '../types';
 
-// Answers come straight from the resume data, so this works on a static host with no API key
-const TOPICS: { keys: string[]; answer: () => string }[] = [
-  {
-    keys: ['hire', 'open', 'available', 'job', 'role', 'looking', 'opportunit'],
-    answer: () => `Yes, I'm open to DevOps and cloud roles. Email ${RESUME_DATA.email} and I'll get back to you within a day.`,
-  },
-  {
-    keys: ['contact', 'email', 'reach', 'phone', 'call', 'linkedin', 'mail'],
-    answer: () => `Email ${RESUME_DATA.email}, call ${RESUME_DATA.phone}, or find me at ${RESUME_DATA.linkedin}.`,
-  },
-  {
-    keys: ['stack', 'skill', 'tech', 'azure', 'aws', 'cloud', 'argo', 'helm', 'know', 'aws', 'kubernetes', 'k8s', 'terraform', 'docker'],
-    answer: () => SKILLS.map((s) => `${s.category}: ${s.skills.join(', ')}`).join('\n'),
-  },
-  {
-    keys: ['github', 'open source', 'side', 'kubepulse', 'repo', 'tool'],
-    answer: () => 'On GitHub I build tools I wish existed:\n' + OPEN_SOURCE.map((p) => `• ${p.name}: ${p.tagline}`).join('\n') + '\nAll at github.com/christodwise',
-  },
-  {
-    keys: ['project', 'built', 'ship', 'portfolio', 'work on'],
-    answer: () => PROJECTS.map((p) => `${p.emoji} ${p.title}`).join('\n') + '\nPlus open-source tools like KubePulse. Scroll to Projects for details.',
-  },
-  {
-    keys: ['experience', 'work', 'company', 'current', 'dwise', 'lifetrenz', 'healthcare', 'career', 'years'],
-    answer: () =>
-      `Right now I'm a ${EXPERIENCE[0].role} at ${EXPERIENCE[0].company} (since ${EXPERIENCE[0].period.split(' ')[0]}). Before that: ` +
-      EXPERIENCE.slice(1).map((e) => `${e.role} at ${e.company}`).join(', ') + '.',
-  },
-  {
-    keys: ['cert', 'course', 'education', 'degree', 'study', 'college', 'ccna', 'resume', 'cv'],
-    answer: () => `${RESUME_DATA.education}. Courses: ${RESUME_DATA.courses.join(', ')}. Full resume: christodwise.github.io/my-devops-portfolio/Christo-Jimmy-DevOps-Resume.pdf`,
-  },
-  {
-    keys: ['where', 'location', 'based', 'live', 'bangalore', 'remote'],
-    answer: () => `I'm based in ${RESUME_DATA.location}.`,
-  },
-  {
-    keys: ['hi', 'hello', 'hey', 'yo', 'sup'],
-    answer: () => "hey! 👋 ask me about my stack, projects, experience, or whether I'm open to work.",
-  },
-];
-
-const HEAD = `${import.meta.env.BASE_URL}christo-face.png`;
-
-const SUGGESTIONS = ['Are you open to work?', "What's your stack?", 'What is KubePulse?', 'What have you shipped?', 'How do I reach you?'];
-
-const reply = (q: string) => {
-  const text = q.toLowerCase();
-  const hit = TOPICS.find((t) => t.keys.some((k) => new RegExp(`\\b${k}`).test(text)));
-  return hit ? hit.answer() : `I don't know that one yet. Ask the real me at ${RESUME_DATA.email}.`;
-};
+const HEAD = `${import.meta.env.BASE_URL}christo-face.webp`;
+const SUGGESTIONS = ['Are you open to work?', 'Are you an SRE?', 'How do you use AI?', "What's your stack?", 'What is KubePulse?', 'What have you shipped?', 'How do I reach you?'];
 
 const MiniChristo: React.FC = () => {
   const [open, setOpen] = useState(false);

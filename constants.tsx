@@ -1,9 +1,9 @@
-import { Experience, OpenSourceProject, Project, Service, SkillCategory } from './types';
+import { Experience, OpenSourceProject, PipelineStage, Project, Service, SkillCategory, ToolboxGroup } from './types';
 
 // Everything below comes from public/Christo-Jimmy-DevOps-Resume.pdf
 export const RESUME_DATA = {
   name: "Christo Jimmy",
-  title: "DevOps Engineer",
+  title: "DevOps & SRE Engineer",
   email: "christojimmmy@gmail.com",
   phone: "9061180837",
   location: "Bangalore, India",
@@ -15,6 +15,8 @@ export const RESUME_DATA = {
   courses: ["AWS Cloud Architect", "CCNA 200-301", "DevOps"],
   languages: ["English", "Hindi", "Malayalam"],
   resume: `${import.meta.env.BASE_URL}Christo-Jimmy-DevOps-Resume.pdf`,
+  photo: `${import.meta.env.BASE_URL}me/christo-photo-320.webp`,
+  photoSmall: `${import.meta.env.BASE_URL}me/christo-photo-160.webp`,
 };
 
 // Highlights shown in the hologram's "Impact" panel
@@ -91,9 +93,10 @@ export const SKILLS: SkillCategory[] = [
   { category: "CI/CD", color: "sun", skills: ["GitLab CI", "Jenkins", "Nexus", "tag-based releases"] },
   { category: "IaC", color: "mint", skills: ["Terraform", "Terragrunt", "Ansible"] },
   { category: "Observability", color: "lilac", skills: ["Prometheus", "Grafana", "Loki", "SigNoz"] },
-  { category: "Data", color: "blue", skills: ["PostgreSQL", "WAL-G", "MongoDB", "Kafka"] },
+  { category: "Reliability", color: "blue", skills: ["incident response", "PostgreSQL + WAL-G PITR", "runbooks"] },
   { category: "Network & security", color: "pink", skills: ["IPsec VPN", "OPNsense", "FortiGate", "VAPT"] },
   { category: "Code", color: "sun", skills: ["Bash", "Python", "FastAPI", "SQL"] },
+  { category: "AI for ops", color: "lilac", skills: ["MCP servers", "LLM root-cause diagnosis", "AI agents"] },
 ];
 
 // Projects & internal tools from the resume
@@ -146,6 +149,13 @@ export const NUMBERS = [
 
 export const SERVICES: Service[] = [
   {
+    icon: 'ai',
+    featured: true,
+    title: 'AI for operations',
+    text: 'I put LLMs where they save on-call time: an MCP server that lets AI assistants query SigNoz logs, traces and metrics, AI root-cause diagnosis and crash-loop analysis in KubePulse, an error-analysis bot, and a chatbot that answers service-health questions in plain English. Secrets and personal data are stripped before anything reaches a model, and AI alerts are rate-limited so an outage can\'t run up the bill.',
+    tools: ['MCP (FastMCP)', 'OpenAI-compatible APIs', 'Gemini', 'AI agents', 'Python'],
+  },
+  {
     icon: 'k8s',
     title: 'Kubernetes on multi-cloud',
     text: 'Production and UAT clusters on Azure AKS and AWS EKS for hospital and clinic clients, including version upgrades and add-on fixes.',
@@ -170,10 +180,10 @@ export const SERVICES: Service[] = [
     tools: ['Prometheus', 'Grafana', 'Loki', 'SigNoz'],
   },
   {
-    icon: 'db',
-    title: 'Data reliability',
-    text: 'PostgreSQL replication repairs, WAL-G point-in-time recovery on S3, Azure Blob and Alibaba OSS, and a runbook for every restore.',
-    tools: ['PostgreSQL', 'WAL-G', 'HAProxy', 'Kafka', 'Redis'],
+    icon: 'sre',
+    title: 'Site reliability',
+    text: 'I restore service when production breaks and then remove the cause: broken PostgreSQL replication, a 96 GB WAL build-up, Kafka cluster ID conflicts, storage zone mismatches. Point-in-time recovery with WAL-G, a runbook for every restore, and alerting tuned to catch problems sooner.',
+    tools: ['Incident response', 'WAL-G PITR', 'Runbooks', 'Alerting', 'PostgreSQL'],
   },
   {
     icon: 'security',
@@ -190,7 +200,7 @@ export const OPEN_SOURCE: OpenSourceProject[] = [
     tagline: 'Know before it breaks.',
     description: 'A calm, read-only Kubernetes dashboard with a live cluster map, a NOC wallboard, Mattermost alerts and AI root-cause diagnosis. One Python file, about 15 MiB of memory, and it runs on EKS, AKS, GKE or plain Kubernetes.',
     tags: ['Python', 'Kubernetes', 'Docker', 'AI'],
-    image: 'projects/kubepulse.jpg',
+    image: 'projects/kubepulse.webp',
   },
   {
     name: 'PG Analyzer',
@@ -198,7 +208,7 @@ export const OPEN_SOURCE: OpenSourceProject[] = [
     tagline: 'Find the slow queries.',
     description: 'A real-time dashboard for PostgreSQL slow queries built on pg_stat_statements, with saved connections, auto-refresh and AI optimization hints.',
     tags: ['TypeScript', 'PostgreSQL'],
-    image: 'projects/pgslow.jpg',
+    image: 'projects/pgslow.webp',
   },
   {
     name: 'PG Shift',
@@ -206,7 +216,7 @@ export const OPEN_SOURCE: OpenSourceProject[] = [
     tagline: 'Drop. Dump. Restore. Done.',
     description: 'A guided PostgreSQL migration tool with preflight checks, version validation, live table stats and explicit confirmations before anything destructive.',
     tags: ['Python', 'Streamlit', 'Docker'],
-    image: 'projects/pgshift.jpg',
+    image: 'projects/pgshift.webp',
   },
   {
     name: 'Mongo-Migrate',
@@ -216,4 +226,109 @@ export const OPEN_SOURCE: OpenSourceProject[] = [
     tags: ['Python', 'Flask', 'MongoDB'],
     terminal: ['$ mongo-migrate --env prod', 'source → target: connected', 'mongodump ✓  mongorestore ✓', 'migration complete'],
   },
+];
+
+// Full skills explorer. depth: daily = production, every week; shipped = delivered real work with it; familiar = working knowledge
+export const TOOLBOX: ToolboxGroup[] = [
+  { id: 'ai', label: 'AI for ops', icon: 'ai', skills: [
+    { name: 'MCP servers', depth: 'shipped', note: 'FastMCP server exposing SigNoz logs, traces, metrics to AI' },
+    { name: 'AI root-cause diagnosis', depth: 'shipped', note: 'KubePulse: logs, rollouts, nodes, PG activity → verdict + fix' },
+    { name: 'LLM APIs (OpenAI, Gemini)', depth: 'shipped', note: 'OpenAI-compatible chat completions, Gemini query hints' },
+    { name: 'Context engineering', depth: 'shipped', note: 'gathering the right cluster evidence for the model' },
+    { name: 'PII & secret redaction', depth: 'shipped', note: 'tokens, keys and query values stripped before sending' },
+    { name: 'AI cost guardrails', depth: 'shipped', note: 'per-hour caps on AI alerts during outages' },
+    { name: 'Ops chatbots', depth: 'shipped', note: 'error-analysis bot, natural-language service health' },
+    { name: 'AI coding agents', depth: 'daily', note: 'agent workflows wired to GitLab, SigNoz, Kubernetes via MCP' },
+  ]},
+  { id: 'sre', label: 'Site reliability', icon: 'sre', skills: [
+    { name: 'Incident response', depth: 'daily', note: 'stateful workloads: Kafka, Redis, MongoDB, Loki, PostgreSQL' },
+    { name: 'Root-cause analysis', depth: 'daily', note: 'from symptom to the change that caused it' },
+    { name: 'Disaster recovery', depth: 'shipped', note: 'WAL-G point-in-time recovery on S3, Azure Blob, Alibaba OSS' },
+    { name: 'Runbooks', depth: 'shipped', note: 'documented restore and recovery steps' },
+    { name: 'Alerting & MTTD', depth: 'daily', note: 'log-based alerts across client environments' },
+    { name: 'Backup audits', depth: 'shipped', note: 'found 18 of 27 servers without backup policies' },
+    { name: 'Reliability risk assessment', depth: 'shipped', note: 'case for moving PostgreSQL off Kubernetes' },
+    { name: 'Retention & storage cost', depth: 'shipped', note: 'S3 lifecycle rules for database backups' },
+    { name: 'Cluster upgrades', depth: 'shipped', note: 'EKS version upgrades without breaking add-ons' },
+  ]},
+  { id: 'cloud', label: 'Cloud', icon: 'cloud', skills: [
+    { name: 'Azure AKS', depth: 'daily', note: 'production + UAT clusters for hospital clients' },
+    { name: 'AWS EKS', depth: 'daily', note: 'version upgrades and add-on fixes' },
+    { name: 'Azure networking', depth: 'shipped', note: 'hub-and-spoke VNets, Application Gateway' },
+    { name: 'AWS S3', depth: 'daily', note: 'backups, lifecycle retention' },
+    { name: 'AWS EC2', depth: 'shipped' },
+    { name: 'AWS SES', depth: 'shipped', note: 'email delivery for client apps' },
+    { name: 'Alibaba Cloud', depth: 'shipped', note: 'OSS backups for production' },
+    { name: 'Azure Container Apps', depth: 'familiar' },
+    { name: 'GCP', depth: 'familiar' },
+  ]},
+  { id: 'k8s', label: 'Kubernetes & GitOps', icon: 'k8s', skills: [
+    { name: 'Kubernetes', depth: 'daily' },
+    { name: 'Docker', depth: 'daily' },
+    { name: 'Helm', depth: 'daily' },
+    { name: 'ArgoCD', depth: 'daily', note: 'GitOps deploys' },
+    { name: 'ingress-nginx', depth: 'daily' },
+    { name: 'StatefulSets & PVCs', depth: 'shipped', note: 'Kafka, Redis, MongoDB, Loki' },
+    { name: 'Docker Compose', depth: 'shipped' },
+  ]},
+  { id: 'pipeline', label: 'CI/CD', icon: 'pipeline', skills: [
+    { name: 'GitLab CI', depth: 'daily' },
+    { name: 'Jenkins', depth: 'daily' },
+    { name: 'Nexus', depth: 'daily', note: 'artifact + image registry' },
+    { name: 'Tag-based releases', depth: 'shipped', note: 'immutable QA → UAT promotion' },
+    { name: 'Flutter APK builds', depth: 'shipped', note: '7 apps on a headless build server' },
+    { name: 'GitHub Actions', depth: 'familiar' },
+  ]},
+  { id: 'iac', label: 'Infrastructure as code', icon: 'iac', skills: [
+    { name: 'Terraform', depth: 'daily' },
+    { name: 'Terragrunt', depth: 'daily' },
+    { name: 'Ansible', depth: 'shipped' },
+    { name: 'Naming standards', depth: 'shipped', note: 'region-based, for new cloud regions' },
+  ]},
+  { id: 'observe', label: 'Observability', icon: 'observe', skills: [
+    { name: 'Prometheus', depth: 'daily' },
+    { name: 'Grafana', depth: 'daily' },
+    { name: 'Loki', depth: 'daily' },
+    { name: 'SigNoz', depth: 'daily', note: 'logs, traces, metrics' },
+    { name: 'Log-based alerting', depth: 'shipped' },
+    { name: 'MCP for observability', depth: 'shipped', note: 'AI assistants querying SigNoz' },
+  ]},
+  { id: 'db', label: 'Data & reliability', icon: 'db', skills: [
+    { name: 'PostgreSQL', depth: 'daily', note: 'streaming replication, slots, WAL' },
+    { name: 'WAL-G', depth: 'daily', note: 'point-in-time recovery' },
+    { name: 'MongoDB', depth: 'shipped' },
+    { name: 'Kafka', depth: 'shipped' },
+    { name: 'Redis', depth: 'shipped' },
+    { name: 'HAProxy', depth: 'shipped' },
+    { name: 'Backup & restore runbooks', depth: 'shipped' },
+  ]},
+  { id: 'network', label: 'Network & security', icon: 'network', skills: [
+    { name: 'IPsec / IKEv2 VPN', depth: 'shipped', note: 'site-to-site to Azure FortiGate' },
+    { name: 'OPNsense', depth: 'shipped', note: 'dual WAN, segmented networks' },
+    { name: 'FortiGate', depth: 'shipped' },
+    { name: 'ISMS / TPRM audits', depth: 'shipped' },
+    { name: 'VAPT scoping', depth: 'shipped' },
+    { name: 'HIE integration (Malaffi)', depth: 'shipped' },
+    { name: 'CCNA networking', depth: 'familiar' },
+  ]},
+  { id: 'code', label: 'Code & apps', icon: 'code', skills: [
+    { name: 'Bash', depth: 'daily' },
+    { name: 'Linux', depth: 'daily' },
+    { name: 'Python', depth: 'shipped', note: 'KubePulse, PG Shift, Mongo-Migrate' },
+    { name: 'FastAPI', depth: 'shipped' },
+    { name: 'SQL', depth: 'shipped' },
+    { name: 'Flask / Streamlit', depth: 'shipped' },
+    { name: 'TypeScript', depth: 'familiar', note: 'PG Analyzer' },
+    { name: 'Spring Boot / Angular / PHP', depth: 'familiar', note: 'deploy and support' },
+  ]},
+];
+
+// The "How I ship" pipeline: the real path a change takes at work
+export const PIPELINE: PipelineStage[] = [
+  { id: 'commit', label: 'Commit', tool: 'GitLab', log: ['push to release/2.14 by christo', 'MR approved, pipeline #4821 triggered'] },
+  { id: 'build', label: 'Build', tool: 'GitLab CI · Jenkins', log: ['mvn package -DskipTests=false', 'docker build -t patient-api:2.14.0 .'] },
+  { id: 'publish', label: 'Publish', tool: 'Nexus', log: ['pushed nexus/patient-api:2.14.0', 'artifact checksum recorded'] },
+  { id: 'tag', label: 'Release tag', tool: 'tag-based release', log: ['tagged v2.14.0 (immutable)', 'QA sign-off → promote to UAT'] },
+  { id: 'deploy', label: 'Deploy', tool: 'Helm · ArgoCD', log: ['argocd app sync patient-api-uat', 'rollout 3/3 pods ready'] },
+  { id: 'observe', label: 'Observe', tool: 'SigNoz · Grafana', log: ['p95 latency 182ms, error rate 0.0%', 'alerts quiet, release healthy ✓'] },
 ];

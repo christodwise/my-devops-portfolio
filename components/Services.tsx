@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Activity, Boxes, Database, FileCode2, ShieldCheck, Workflow } from 'lucide-react';
+import { Activity, Boxes, BrainCircuit, LifeBuoy, Database, FileCode2, ShieldCheck, Workflow } from 'lucide-react';
 import { NUMBERS, SERVICES } from '../constants';
 import { Service } from '../types';
 import { prefersReducedMotion, useInView } from '../hooks/useInView';
@@ -11,6 +11,8 @@ const ICONS: Record<Service['icon'], React.ReactNode> = {
   observe: <Activity size={22} />,
   db: <Database size={22} />,
   security: <ShieldCheck size={22} />,
+  ai: <BrainCircuit size={22} />,
+  sre: <LifeBuoy size={22} />,
 };
 
 /** Counts up once when it scrolls into view */
@@ -53,9 +55,9 @@ const Services: React.FC = () => {
 
       <div className="service-grid">
         {SERVICES.map((s) => (
-          <article key={s.title} className="service">
+          <article key={s.title} className={`service ${s.featured ? 'service-featured' : ''}`}>
             <span className="service-icon" aria-hidden="true">{ICONS[s.icon]}</span>
-            <h3>{s.title}</h3>
+            <h3>{s.title}{s.featured && <span className="new-badge">new</span>}</h3>
             <p>{s.text}</p>
             <ul className="tech-tags">
               {s.tools.map((t) => <li key={t}>{t}</li>)}

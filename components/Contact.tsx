@@ -32,7 +32,7 @@ const Contact: React.FC = () => {
 
   return (
     <section id="contact" ref={ref} className="contact3d">
-      <Lazy3D className="contact3d-scene" fallback={<div className="scene-fallback"><img src={`${import.meta.env.BASE_URL}christo.png`} alt="" /></div>}>
+      <Lazy3D className="contact3d-scene" fallback={<div className="scene-fallback"><img src={`${import.meta.env.BASE_URL}christo.webp`} alt="" width={276} height={646} decoding="async" /></div>}>
         <ContactScene awake={awake} bubble={bubble} />
         <div ref={bubble} className="say" aria-hidden="true">
           {awake ? "Let's build something! 🚀" : 'hey, you made it 👋'}
@@ -40,6 +40,10 @@ const Contact: React.FC = () => {
       </Lazy3D>
 
       <div className="contact3d-copy">
+        <figure className="real-me">
+          <img src={RESUME_DATA.photo} width={64} height={64} alt={`Photo of ${RESUME_DATA.name}`} loading="lazy" decoding="async" />
+          <figcaption><strong>{RESUME_DATA.name}</strong><span>the real one, behind the puppet</span></figcaption>
+        </figure>
         <h2 className="contact3d-title">Let's work together!</h2>
         <p className="contact3d-sub">Hiring for DevOps or cloud, or got a pipeline that keeps breaking? I usually reply within a day.</p>
 

@@ -6,11 +6,16 @@ import About from './components/About';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
 import MiniChristo from './components/MiniChristo';
+import Toolbox from './components/Toolbox';
+import Pipeline from './components/Pipeline';
+import Shell from './components/Shell';
+import CommandPalette from './components/CommandPalette';
+import { Search } from 'lucide-react';
 import { RESUME_DATA } from './constants';
 
 const NAV = [
   { name: 'About', id: 'about' },
-  { name: 'Skills', id: 'services' },
+  { name: 'Skills', id: 'toolbox' },
   { name: 'Work', id: 'experience' },
   { name: 'Projects', id: 'projects' },
   { name: 'Contact', id: 'contact' },
@@ -19,6 +24,15 @@ const NAV = [
 const App: React.FC = () => {
   const [active, setActive] = useState('home');
   const [progress, setProgress] = useState(0);
+  const [palette, setPalette] = useState(false);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setPalette((p) => !p); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -50,6 +64,9 @@ const App: React.FC = () => {
           ))}
         </nav>
         <div className="topbar-actions">
+          <button type="button" className="jump-btn" onClick={() => setPalette(true)} aria-label="Jump to (Command K)">
+            <Search size={15} aria-hidden="true" /><kbd>⌘K</kbd>
+          </button>
           <a href={RESUME_DATA.resume} download className="resume-link">Resume</a>
           <a href={`mailto:${RESUME_DATA.email}`} className="cta-btn">Get in touch</a>
         </div>
@@ -59,6 +76,9 @@ const App: React.FC = () => {
         <Hero />
         <About />
         <Services />
+        <Toolbox />
+        <Pipeline />
+        <Shell />
         <Experience />
         <Projects />
         <Contact />
@@ -70,6 +90,7 @@ const App: React.FC = () => {
       </footer>
 
       <MiniChristo />
+      <CommandPalette open={palette} onClose={() => setPalette(false)} />
     </>
   );
 };

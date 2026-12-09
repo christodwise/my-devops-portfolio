@@ -15,13 +15,13 @@ const Hero: React.FC = () => {
       <Lazy3D
         eager
         className="hero3d-scene"
-        fallback={<div className="scene-fallback"><img src={`${import.meta.env.BASE_URL}christo.png`} alt="" /></div>}
+        fallback={<div className="scene-fallback"><img src={`${import.meta.env.BASE_URL}christo.webp`} alt="" width={276} height={646} decoding="async" /></div>}
       >
         <HeroScene progress={progress} />
       </Lazy3D>
 
       <div className="hero3d-copy">
-        <p className="status-pill"><span className="status-dot" aria-hidden="true" /> open to new roles</p>
+        <p className="status-pill"><span className="status-dot" aria-hidden="true" /> open to DevOps / SRE roles</p>
         <h1 className="hero3d-name">
           <span>{first}</span>
           <span>{last}</span>

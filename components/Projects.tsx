@@ -16,8 +16,9 @@ const Terminal: React.FC<{ lines: string[] }> = ({ lines }) => (
 
 const RepoCard: React.FC<{ p: OpenSourceProject; featured?: boolean }> = ({ p, featured }) => (
   <a className={`repo ${featured ? 'repo-featured' : ''}`} href={p.repo} target="_blank" rel="noreferrer">
-    <div className={`repo-thumb ${p.image ? '' : 'thumb-terminal'}`} aria-hidden="true">
-      {p.image ? <img src={`${base}${p.image}`} alt="" loading="lazy" /> : <Terminal lines={p.terminal ?? []} />}
+    <div className={`repo-thumb ${p.image ? '' : 'thumb-terminal'} ${featured ? 'is-framed' : ''}`} aria-hidden="true">
+      {featured && <div className="frame-bar"><i /><i /><i /><span>{p.repo.replace('https://', '')}</span></div>}
+      {p.image ? <img src={`${base}${p.image}`} alt="" loading="lazy" decoding="async" /> : <Terminal lines={p.terminal ?? []} />}
     </div>
     <div className="repo-body">
       <p className="repo-tagline">{p.tagline}</p>
