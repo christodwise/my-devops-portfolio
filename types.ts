@@ -41,7 +41,7 @@ export interface OpenSourceProject {
 }
 
 export interface Service {
-  icon: 'pipeline' | 'k8s' | 'iac' | 'observe' | 'db' | 'security' | 'ai';
+  icon: 'pipeline' | 'k8s' | 'iac' | 'observe' | 'db' | 'security' | 'ai' | 'sre';
   /** Highlighted full-width card */
   featured?: boolean;
   title: string;

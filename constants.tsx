@@ -3,7 +3,7 @@ import { Experience, OpenSourceProject, PipelineStage, Project, Service, SkillCa
 // Everything below comes from public/Christo-Jimmy-DevOps-Resume.pdf
 export const RESUME_DATA = {
   name: "Christo Jimmy",
-  title: "DevOps Engineer",
+  title: "DevOps & SRE Engineer",
   email: "christojimmmy@gmail.com",
   phone: "9061180837",
   location: "Bangalore, India",
@@ -93,7 +93,7 @@ export const SKILLS: SkillCategory[] = [
   { category: "CI/CD", color: "sun", skills: ["GitLab CI", "Jenkins", "Nexus", "tag-based releases"] },
   { category: "IaC", color: "mint", skills: ["Terraform", "Terragrunt", "Ansible"] },
   { category: "Observability", color: "lilac", skills: ["Prometheus", "Grafana", "Loki", "SigNoz"] },
-  { category: "Data", color: "blue", skills: ["PostgreSQL", "WAL-G", "MongoDB", "Kafka"] },
+  { category: "Reliability", color: "blue", skills: ["incident response", "PostgreSQL + WAL-G PITR", "runbooks"] },
   { category: "Network & security", color: "pink", skills: ["IPsec VPN", "OPNsense", "FortiGate", "VAPT"] },
   { category: "Code", color: "sun", skills: ["Bash", "Python", "FastAPI", "SQL"] },
   { category: "AI for ops", color: "lilac", skills: ["MCP servers", "LLM root-cause diagnosis", "AI agents"] },
@@ -180,10 +180,10 @@ export const SERVICES: Service[] = [
     tools: ['Prometheus', 'Grafana', 'Loki', 'SigNoz'],
   },
   {
-    icon: 'db',
-    title: 'Data reliability',
-    text: 'PostgreSQL replication repairs, WAL-G point-in-time recovery on S3, Azure Blob and Alibaba OSS, and a runbook for every restore.',
-    tools: ['PostgreSQL', 'WAL-G', 'HAProxy', 'Kafka', 'Redis'],
+    icon: 'sre',
+    title: 'Site reliability',
+    text: 'I restore service when production breaks and then remove the cause: broken PostgreSQL replication, a 96 GB WAL build-up, Kafka cluster ID conflicts, storage zone mismatches. Point-in-time recovery with WAL-G, a runbook for every restore, and alerting tuned to catch problems sooner.',
+    tools: ['Incident response', 'WAL-G PITR', 'Runbooks', 'Alerting', 'PostgreSQL'],
   },
   {
     icon: 'security',
@@ -239,6 +239,17 @@ export const TOOLBOX: ToolboxGroup[] = [
     { name: 'AI cost guardrails', depth: 'shipped', note: 'per-hour caps on AI alerts during outages' },
     { name: 'Ops chatbots', depth: 'shipped', note: 'error-analysis bot, natural-language service health' },
     { name: 'AI coding agents', depth: 'daily', note: 'agent workflows wired to GitLab, SigNoz, Kubernetes via MCP' },
+  ]},
+  { id: 'sre', label: 'Site reliability', icon: 'sre', skills: [
+    { name: 'Incident response', depth: 'daily', note: 'stateful workloads: Kafka, Redis, MongoDB, Loki, PostgreSQL' },
+    { name: 'Root-cause analysis', depth: 'daily', note: 'from symptom to the change that caused it' },
+    { name: 'Disaster recovery', depth: 'shipped', note: 'WAL-G point-in-time recovery on S3, Azure Blob, Alibaba OSS' },
+    { name: 'Runbooks', depth: 'shipped', note: 'documented restore and recovery steps' },
+    { name: 'Alerting & MTTD', depth: 'daily', note: 'log-based alerts across client environments' },
+    { name: 'Backup audits', depth: 'shipped', note: 'found 18 of 27 servers without backup policies' },
+    { name: 'Reliability risk assessment', depth: 'shipped', note: 'case for moving PostgreSQL off Kubernetes' },
+    { name: 'Retention & storage cost', depth: 'shipped', note: 'S3 lifecycle rules for database backups' },
+    { name: 'Cluster upgrades', depth: 'shipped', note: 'EKS version upgrades without breaking add-ons' },
   ]},
   { id: 'cloud', label: 'Cloud', icon: 'cloud', skills: [
     { name: 'Azure AKS', depth: 'daily', note: 'production + UAT clusters for hospital clients' },

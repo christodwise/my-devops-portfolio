@@ -3,6 +3,13 @@ import { EXPERIENCE, OPEN_SOURCE, PROJECTS, RESUME_DATA, TOOLBOX } from './const
 // Answers come straight from the resume data, so this works on a static host with no API key
 const TOPICS: { keys: string[]; answer: () => string }[] = [
   {
+    keys: ['sre', 'site reliability', 'reliability', 'incident', 'outage', 'on-call', 'oncall', 'uptime', 'recovery', 'disaster'],
+    answer: () => {
+      const sre = TOOLBOX.find((g) => g.id === 'sre')!;
+      return "Yes, a lot of my DevOps work is site reliability. My title is DevOps Engineer; the work looks like this:\n" + sre.skills.map((s) => `• ${s.name}${s.note ? `: ${s.note}` : ''}`).join('\n');
+    },
+  },
+  {
     keys: ['ai', 'llm', 'mcp', 'gpt', 'openai', 'gemini', 'agent', 'machine learning', 'ml', 'genai', 'claude'],
     answer: () => {
       const ai = TOOLBOX.find((g) => g.id === 'ai')!;
@@ -11,7 +18,7 @@ const TOPICS: { keys: string[]; answer: () => string }[] = [
   },
   {
     keys: ['hire', 'open', 'available', 'job', 'role', 'looking', 'opportunit'],
-    answer: () => `Yes, I'm open to DevOps and cloud roles. Email ${RESUME_DATA.email} and I'll get back to you within a day.`,
+    answer: () => `Yes, I'm open to DevOps, SRE and cloud roles. Email ${RESUME_DATA.email} and I'll get back to you within a day.`,
   },
   {
     keys: ['contact', 'email', 'reach', 'phone', 'call', 'linkedin', 'mail'],

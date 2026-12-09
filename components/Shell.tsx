@@ -30,6 +30,7 @@ const PODS = [
   ['gitops-argocd-5d2b', 'Running', '0', '3y'],
   ['terraform-runner-9a1e', 'Completed', '0', '3y'],
   ['observability-signoz-2c4f', 'Running', '0', '3y'],
+  ['sre-incident-response-4e1a', 'Running', '0', '3y'],
   ['ai-diagnose-mcp-6b8d', 'Running', '0', '1y'],
   ['coffee-dispenser-1x', 'CrashLoopBackOff', '42', '7y'],
 ];
@@ -71,6 +72,7 @@ const COMMANDS: Record<string, { help: string; run: (args: string[], ctx: Ctx) =
     L(`guest@${slug(RESUME_DATA.name)}`, 'head'),
     L('──────────────────────────'),
     L(`OS        ${RESUME_DATA.title} v3.0 (latest)`),
+    L('SRE       incident response · PITR · runbooks · alerting'),
     L('Uptime    7+ years in tech, 3+ in DevOps'),
     L('Clouds    Azure AKS · AWS EKS · Alibaba Cloud'),
     L('GitOps    GitLab CI · Jenkins · Helm · ArgoCD'),
@@ -78,7 +80,7 @@ const COMMANDS: Record<string, { help: string; run: (args: string[], ctx: Ctx) =
     L('Observe   Prometheus · Grafana · Loki · SigNoz'),
     L('AI        MCP servers · LLM root-cause diagnosis', 'accent'),
     L(`Skills    ${TOOLBOX.reduce((n, g) => n + g.skills.length, 0)} across ${TOOLBOX.length} areas`),
-    L('Status    open to new roles ✓', 'ok'),
+    L('Status    open to DevOps / SRE roles ✓', 'ok'),
   ] },
   ls: { help: 'list files', run: (a, ctx) => {
     const dir = (a[0] ?? ctx.cwd).replace(/\/$/, '').replace(/^~\//, '') || '~';

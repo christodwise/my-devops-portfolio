@@ -21,7 +21,7 @@ const Hero: React.FC = () => {
       </Lazy3D>
 
       <div className="hero3d-copy">
-        <p className="status-pill"><span className="status-dot" aria-hidden="true" /> open to new roles</p>
+        <p className="status-pill"><span className="status-dot" aria-hidden="true" /> open to DevOps / SRE roles</p>
         <h1 className="hero3d-name">
           <span>{first}</span>
           <span>{last}</span>

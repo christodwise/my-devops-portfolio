@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Activity, Boxes, BrainCircuit, Database, FileCode2, ShieldCheck, Workflow } from 'lucide-react';
+import { Activity, Boxes, BrainCircuit, LifeBuoy, Database, FileCode2, ShieldCheck, Workflow } from 'lucide-react';
 import { NUMBERS, SERVICES } from '../constants';
 import { Service } from '../types';
 import { prefersReducedMotion, useInView } from '../hooks/useInView';
@@ -12,6 +12,7 @@ const ICONS: Record<Service['icon'], React.ReactNode> = {
   db: <Database size={22} />,
   security: <ShieldCheck size={22} />,
   ai: <BrainCircuit size={22} />,
+  sre: <LifeBuoy size={22} />,
 };
 
 /** Counts up once when it scrolls into view */

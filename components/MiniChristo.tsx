@@ -4,7 +4,7 @@ import { reply } from '../brain';
 import { ChatMessage } from '../types';
 
 const HEAD = `${import.meta.env.BASE_URL}christo-face.webp`;
-const SUGGESTIONS = ['Are you open to work?', 'How do you use AI?', "What's your stack?", 'What is KubePulse?', 'What have you shipped?', 'How do I reach you?'];
+const SUGGESTIONS = ['Are you open to work?', 'Are you an SRE?', 'How do you use AI?', "What's your stack?", 'What is KubePulse?', 'What have you shipped?', 'How do I reach you?'];
 
 const MiniChristo: React.FC = () => {
   const [open, setOpen] = useState(false);
