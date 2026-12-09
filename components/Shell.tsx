@@ -78,7 +78,7 @@ const COMMANDS: Record<string, { help: string; run: (args: string[], ctx: Ctx) =
     L('shell      ls · cd · pwd · history · clear · date · echo · sudo hire christo', 'out'),
     L('tips       Tab completes · ↑↓ history · Ctrl+L clears · Ctrl+C cancels', 'dim'),
   ] },
-  whoami: { help: 'who is this', run: () => [L(`${RESUME_DATA.name}, ${RESUME_DATA.title} · ${RESUME_DATA.location}`, 'head'), L(RESUME_DATA.headline)] },
+  whoami: { help: 'who is this', run: () => [L(`${RESUME_DATA.name}, ${RESUME_DATA.title} · ${RESUME_DATA.location}`, 'head'), L(RESUME_DATA.tagline, 'accent'), L(RESUME_DATA.headline)] },
   neofetch: { help: 'system info', run: () => [
     L(`guest@${slug(RESUME_DATA.name)}`, 'head'),
     L('──────────────────────────'),
