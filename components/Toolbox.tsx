@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Activity, Boxes, Cloud, Code2, Database, FileCode2, Network, Search, ShieldCheck, Workflow } from 'lucide-react';
+import { Activity, Boxes, BrainCircuit, Cloud, Code2, Database, FileCode2, Network, Search, ShieldCheck, Workflow } from 'lucide-react';
 import { TOOLBOX } from '../constants';
 import { SkillDepth, ToolboxGroup } from '../types';
 
@@ -13,6 +13,7 @@ const ICONS: Record<ToolboxGroup['icon'], React.ReactNode> = {
   security: <ShieldCheck size={18} />,
   network: <Network size={18} />,
   code: <Code2 size={18} />,
+  ai: <BrainCircuit size={18} />,
 };
 
 const DEPTHS: { id: SkillDepth; label: string; hint: string }[] = [

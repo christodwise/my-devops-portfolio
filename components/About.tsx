@@ -34,8 +34,13 @@ const About: React.FC = () => {
         <p className="lab-status" aria-hidden="true"><span ref={status}>compiling christo.exe</span></p>
 
         <div className={panel(0)}>
-          <h2 className="hud-name">{RESUME_DATA.name}</h2>
-          <p className="hud-meta"><MapPin size={14} aria-hidden="true" /> Bangalore, India</p>
+          <div className="hud-id">
+            <img className="hud-photo" src={RESUME_DATA.photoSmall} srcSet={`${RESUME_DATA.photoSmall} 1x, ${RESUME_DATA.photo} 2x`} width={56} height={56} alt={`Photo of ${RESUME_DATA.name}`} loading="lazy" decoding="async" />
+            <div>
+              <h2 className="hud-name">{RESUME_DATA.name}</h2>
+              <p className="hud-meta"><MapPin size={14} aria-hidden="true" /> Bangalore, India</p>
+            </div>
+          </div>
         </div>
 
         <div className={panel(1)}>

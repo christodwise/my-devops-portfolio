@@ -15,6 +15,8 @@ export const RESUME_DATA = {
   courses: ["AWS Cloud Architect", "CCNA 200-301", "DevOps"],
   languages: ["English", "Hindi", "Malayalam"],
   resume: `${import.meta.env.BASE_URL}Christo-Jimmy-DevOps-Resume.pdf`,
+  photo: `${import.meta.env.BASE_URL}me/christo-photo-320.webp`,
+  photoSmall: `${import.meta.env.BASE_URL}me/christo-photo-160.webp`,
 };
 
 // Highlights shown in the hologram's "Impact" panel
@@ -94,6 +96,7 @@ export const SKILLS: SkillCategory[] = [
   { category: "Data", color: "blue", skills: ["PostgreSQL", "WAL-G", "MongoDB", "Kafka"] },
   { category: "Network & security", color: "pink", skills: ["IPsec VPN", "OPNsense", "FortiGate", "VAPT"] },
   { category: "Code", color: "sun", skills: ["Bash", "Python", "FastAPI", "SQL"] },
+  { category: "AI for ops", color: "lilac", skills: ["MCP servers", "LLM root-cause diagnosis", "AI agents"] },
 ];
 
 // Projects & internal tools from the resume
@@ -146,6 +149,13 @@ export const NUMBERS = [
 
 export const SERVICES: Service[] = [
   {
+    icon: 'ai',
+    featured: true,
+    title: 'AI for operations',
+    text: 'I put LLMs where they save on-call time: an MCP server that lets AI assistants query SigNoz logs, traces and metrics, AI root-cause diagnosis and crash-loop analysis in KubePulse, an error-analysis bot, and a chatbot that answers service-health questions in plain English. Secrets and personal data are stripped before anything reaches a model, and AI alerts are rate-limited so an outage can\'t run up the bill.',
+    tools: ['MCP (FastMCP)', 'OpenAI-compatible APIs', 'Gemini', 'AI agents', 'Python'],
+  },
+  {
     icon: 'k8s',
     title: 'Kubernetes on multi-cloud',
     text: 'Production and UAT clusters on Azure AKS and AWS EKS for hospital and clinic clients, including version upgrades and add-on fixes.',
@@ -190,7 +200,7 @@ export const OPEN_SOURCE: OpenSourceProject[] = [
     tagline: 'Know before it breaks.',
     description: 'A calm, read-only Kubernetes dashboard with a live cluster map, a NOC wallboard, Mattermost alerts and AI root-cause diagnosis. One Python file, about 15 MiB of memory, and it runs on EKS, AKS, GKE or plain Kubernetes.',
     tags: ['Python', 'Kubernetes', 'Docker', 'AI'],
-    image: 'projects/kubepulse.jpg',
+    image: 'projects/kubepulse.webp',
   },
   {
     name: 'PG Analyzer',
@@ -198,7 +208,7 @@ export const OPEN_SOURCE: OpenSourceProject[] = [
     tagline: 'Find the slow queries.',
     description: 'A real-time dashboard for PostgreSQL slow queries built on pg_stat_statements, with saved connections, auto-refresh and AI optimization hints.',
     tags: ['TypeScript', 'PostgreSQL'],
-    image: 'projects/pgslow.jpg',
+    image: 'projects/pgslow.webp',
   },
   {
     name: 'PG Shift',
@@ -206,7 +216,7 @@ export const OPEN_SOURCE: OpenSourceProject[] = [
     tagline: 'Drop. Dump. Restore. Done.',
     description: 'A guided PostgreSQL migration tool with preflight checks, version validation, live table stats and explicit confirmations before anything destructive.',
     tags: ['Python', 'Streamlit', 'Docker'],
-    image: 'projects/pgshift.jpg',
+    image: 'projects/pgshift.webp',
   },
   {
     name: 'Mongo-Migrate',
@@ -220,6 +230,16 @@ export const OPEN_SOURCE: OpenSourceProject[] = [
 
 // Full skills explorer. depth: daily = production, every week; shipped = delivered real work with it; familiar = working knowledge
 export const TOOLBOX: ToolboxGroup[] = [
+  { id: 'ai', label: 'AI for ops', icon: 'ai', skills: [
+    { name: 'MCP servers', depth: 'shipped', note: 'FastMCP server exposing SigNoz logs, traces, metrics to AI' },
+    { name: 'AI root-cause diagnosis', depth: 'shipped', note: 'KubePulse: logs, rollouts, nodes, PG activity → verdict + fix' },
+    { name: 'LLM APIs (OpenAI, Gemini)', depth: 'shipped', note: 'OpenAI-compatible chat completions, Gemini query hints' },
+    { name: 'Context engineering', depth: 'shipped', note: 'gathering the right cluster evidence for the model' },
+    { name: 'PII & secret redaction', depth: 'shipped', note: 'tokens, keys and query values stripped before sending' },
+    { name: 'AI cost guardrails', depth: 'shipped', note: 'per-hour caps on AI alerts during outages' },
+    { name: 'Ops chatbots', depth: 'shipped', note: 'error-analysis bot, natural-language service health' },
+    { name: 'AI coding agents', depth: 'daily', note: 'agent workflows wired to GitLab, SigNoz, Kubernetes via MCP' },
+  ]},
   { id: 'cloud', label: 'Cloud', icon: 'cloud', skills: [
     { name: 'Azure AKS', depth: 'daily', note: 'production + UAT clusters for hospital clients' },
     { name: 'AWS EKS', depth: 'daily', note: 'version upgrades and add-on fixes' },

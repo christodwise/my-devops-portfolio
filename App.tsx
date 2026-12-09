@@ -8,6 +8,7 @@ import Contact from './components/Contact';
 import MiniChristo from './components/MiniChristo';
 import Toolbox from './components/Toolbox';
 import Pipeline from './components/Pipeline';
+import Shell from './components/Shell';
 import CommandPalette from './components/CommandPalette';
 import { Search } from 'lucide-react';
 import { RESUME_DATA } from './constants';
@@ -77,6 +78,7 @@ const App: React.FC = () => {
         <Services />
         <Toolbox />
         <Pipeline />
+        <Shell />
         <Experience />
         <Projects />
         <Contact />

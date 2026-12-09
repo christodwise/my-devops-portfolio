@@ -16,7 +16,7 @@ const NECK = { x: 128, y: 103 }; // head tilts and nods around here
 const textures: Partial<Record<Layer, THREE.Texture>> = {};
 function layerTexture(name: Layer) {
   if (!textures[name]) {
-    const t = new THREE.TextureLoader().load(`${import.meta.env.BASE_URL}puppet/${name}.png`);
+    const t = new THREE.TextureLoader().load(`${import.meta.env.BASE_URL}puppet/${name}.webp`);
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 4;
     textures[name] = t;
